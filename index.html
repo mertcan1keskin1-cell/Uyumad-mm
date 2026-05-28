@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Özür Dilerim... 🥺</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            color: #4a4a4a;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 45px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            max-width: 450px;
+            width: 90%;
+            transition: all 0.3s ease;
+        }
+
+        .emoji-container {
+            font-size: 50px;
+            margin-bottom: 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        h1 {
+            font-size: 26px;
+            margin: 0 0 25px 0;
+            color: #ff4d6d;
+            line-height: 1.4;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            min-height: 150px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #2ec4b6;
+            color: white;
+            box-shadow: 0 4px 15px rgba(46, 196, 182, 0.3);
+            z-index: 10;
+        }
+
+        #noBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        .date-text {
+            font-size: 22px;
+            font-weight: bold;
+            color: #7209b7;
+            margin-top: 15px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="emoji-container" id="emojis">❤️ ⚜️</div>
+        <h1 id="title">Özür dilerim</h1>
+        
+        <div class="btn-container">
+            <button id="yesBtn" onclick="celebrate()">Evet</button>
+            <button id="noBtn" onclick="reject()">Hayır</button>
+        </div>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        let yesBtnScale = 1;
+        
+        const messages = [
+            "Emin misin? 🥺",
+            "Balım? 🍯",
+            "Lütfen? 🙏"
+        ];
+
+        function reject() {
+            clickCount++;
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+
+            if (clickCount <= 3) {
+                noBtn.innerText = messages[clickCount - 1];
+                yesBtnScale += 0.4;
+                yesBtn.style.transform = `scale(${yesBtnScale})`;
+            }
+            
+            if (clickCount === 4) {
+                noBtn.style.display = 'none';
+            }
+        }
+
+        function celebrate() {
+            const title = document.getElementById('title');
+            const emojis = document.getElementById('emojis');
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+
+            emojis.innerHTML = "❤️ ⚜️ ❤️"; 
+            
+            // "Seni Seviyorum İyi ki varsın" yazısı ve tarih eklendi
+            title.innerHTML = `
+                Seni Seviyorum, İyi ki varsın ❤️
+                <div class="date-text">30/06/2025</div>
+            `;
+            
+            noBtn.style.display = 'none';
+            yesBtn.style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
